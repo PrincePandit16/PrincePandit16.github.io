@@ -13,23 +13,13 @@ const Journey = () => {
   ];
 
   return (
-    <section id="journey" className="py-24 px-6 bg-bg-2/50">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary-2 text-[10px] uppercase tracking-widest font-mono mb-6">
-            06 · Learning Journey
-          </div>
-          <h2 className="text-4xl md:text-6xl font-extrabold leading-tight mb-6 tracking-tighter">
-            How I got here —<br />honestly
-          </h2>
-          <p className="text-text-soft max-w-2xl mx-auto">
-            Self-driven, intentional, and still accelerating.
-          </p>
+    <section id="journey" className="section">
+      <div className="container">
+        <div className="section-heading">
+          <div><div className="eyebrow">07 · Learning journey</div><h2>How I got here — <em>honestly.</em></h2></div>
+          <p>Self-directed, increasingly specialized, and always grounded in one rule: learn by building.</p>
         </div>
-
-        <div className="relative space-y-6 pl-11 md:pl-16">
-          <div className="absolute left-[19px] top-5 bottom-5 w-px bg-gradient-to-b from-cyan/20 via-cyan/70 to-pink/30" />
-
+        <div className="journey-grid">
           {steps.map((step, i) => (
             <motion.div
               key={i}
@@ -37,32 +27,11 @@ const Journey = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className={`relative p-5 md:p-6 rounded-2xl border transition-all ${
-                step.current ? 'bg-cyan/5 border-cyan/30 shadow-lg shadow-cyan/5' : 'bg-bg border-white/10 hover:border-cyan/20'
-              }`}
+              className={`journey-step ${step.current ? 'current' : ''}`}
             >
-              <div className={`absolute -left-[45px] md:-left-[65px] top-5 size-10 rounded-full border flex items-center justify-center z-10 ${
-                step.current ? 'bg-cyan/15 border-cyan/60 text-cyan' : 'bg-bg-2 border-cyan/30 text-cyan/80'
-              }`}>
-                <span className="font-mono text-xs font-bold">{String(i + 1).padStart(2, '0')}</span>
-              </div>
-
-              <div className="flex flex-col md:flex-row md:items-center gap-4 mb-4">
-                <span className={`text-[10px] uppercase tracking-widest font-mono font-bold ${
-                  step.current ? 'text-cyan' : 'text-primary-2'
-                }`}>{step.phase}</span>
-                <h3 className="text-xl font-bold leading-tight">{step.title}</h3>
-              </div>
-              <p className="text-text-soft text-sm leading-relaxed mb-6">
-                {step.desc}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {step.tags.map((tag, j) => (
-                  <span key={j} className="px-2 py-1 rounded-full bg-white/5 border border-white/10 text-text-soft text-[10px] font-mono">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              <span>{String(i + 1).padStart(2,'0')} · {step.phase}</span>
+              <h3>{step.title}</h3>
+              <p>{step.desc}</p>
             </motion.div>
           ))}
         </div>

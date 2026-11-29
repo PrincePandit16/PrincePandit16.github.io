@@ -1,64 +1,93 @@
-# 🚀 Prince Pandit — AI/ML & GenAI Engineer Portfolio
+# Prince Pandit — AI/ML & GenAI Engineer
 
-A high-performance, premium personal portfolio built with **React 19**, **Vite**, and **Tailwind CSS v4**. This site showcases a deep expertise in Generative AI, Agentic workflows, and Data Science.
+A personal portfolio presenting my work in AI/ML, generative AI, and data science. Built with React and Vite, the site brings together selected projects, experience, education, technical skills, and the learning journey behind the work.
 
-## 🌟 Key Features
+## Portfolio
 
-- **Modern Tech Stack**: Built with React 19 for modularity and Vite for lightning-fast performance.
-- **Premium Design**: Implements a dark-themed, glassmorphism aesthetic with a custom design system.
-- **Dynamic Animations**: Smooth, interactive reveals and transitions powered by `framer-motion`.
-- **Fully Responsive**: Seamless experience across mobile, tablet, and desktop devices.
-- **Agentic Focus**: Dedicated sections highlighting professional experience in Agentic AI and RAG pipelines.
+The single-page portfolio includes:
 
-## 🛠️ Tech Stack
+- An introduction and current availability
+- About and career highlights
+- Learning stories and education
+- Technical skills
+- Selected projects with links to demos and source repositories
+- Professional experience and learning journey
+- Contact links
 
-- **Frontend**: React 19, Tailwind CSS v4, Framer Motion, Lucide React.
-- **Build Tool**: Vite.
-- **AI Focus**: LangGraph, LangChain, Groq, OpenAI, and various LLM orchestrations.
+The interface uses a responsive, light editorial design with shared layout and typography styles, keyboard-friendly navigation, reduced-motion support, and collapsible story details.
 
-## 🚀 Getting Started
+## Tech stack
 
-### Local Development
+- React 19
+- Vite
+- CSS (project styles in `src/index.css` and `src/App.css`)
+- Framer Motion for entrance and scroll animations
+- Lucide React for interface icons
+- Tailwind CSS v4 is included in the project dependencies
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/PrincePandit16/PrincePandit16.github.io.git
-   cd PrincePandit16.github.io/portfolio-react
-   ```
+## Getting started
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Run the development server:**
-   ```bash
-   npm run dev
-   ```
-   Then visit: `http://localhost:5173`
-
-### Deployment
-
-To publish this as the root GitHub Pages site at `https://princepandit16.github.io/`:
-
-1. Rename the GitHub repository to **`PrincePandit16.github.io`** in **Settings → General → Repository name**. GitHub requires a user-site repository to match the account name.
-2. In **Settings → Pages**, publish from the `gh-pages` branch and the root folder (`/`).
-3. From the `portfolio-react` directory, build and publish:
+The application and its `package.json` are in the `portfolio-react` directory. From the repository root:
 
 ```bash
+cd portfolio-react
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite (typically `http://localhost:5173`).
+
+To build from the repository root without changing directories:
+
+```bash
+npm --prefix portfolio-react run build
+```
+
+## Build and deployment
+
+To create a production build:
+
+```bash
+cd portfolio-react
+npm run build
+```
+
+To publish the generated `dist` directory using the configured `gh-pages` script:
+
+```bash
+cd portfolio-react
 npm run deploy
 ```
 
-The deploy command builds the app and publishes `dist` to the `gh-pages` branch. The Vite base path is `/` for the root site.
+For a GitHub Pages user site, the repository name should be `PrincePandit16.github.io`, and Pages should be configured to publish the `gh-pages` branch. The Vite base path is `/`.
 
-## 📂 Project Structure
+## Project structure
 
-- `/portfolio-react/src/components` — Modular UI components (Hero, Projects, Experience, etc.)
-- `/portfolio-react/src/index.css` — Tailwind v4 theme configuration and global styles.
-- `/portfolio-react/src/App.jsx` — Main application layout and routing.
+```text
+portfolio-react/
+├── index.html
+├── package.json
+└── src/
+    ├── App.jsx
+    ├── App.css
+    ├── index.css
+    ├── main.jsx
+    ├── assets/
+    └── components/
+        ├── About.jsx
+        ├── Contact.jsx
+        ├── Education.jsx
+        ├── Experience.jsx
+        ├── Hero.jsx
+        ├── Journey.jsx
+        ├── MemeStory.jsx
+        ├── Navbar.jsx
+        ├── Projects.jsx
+        └── Skills.jsx
+```
 
-## 📬 Contact
+## Contact
 
-- **GitHub**: [PrincePandit16](https://github.com/PrincePandit16)
-- **LinkedIn**: [Prince Pandit](https://www.linkedin.com/in/prince200)
-- **Email**: iamprince1606@gmail.com
+- GitHub: [PrincePandit16](https://github.com/PrincePandit16)
+- LinkedIn: [Prince Pandit](https://www.linkedin.com/in/prince200)
+- Email: [iamprince1606@gmail.com](mailto:iamprince1606@gmail.com)

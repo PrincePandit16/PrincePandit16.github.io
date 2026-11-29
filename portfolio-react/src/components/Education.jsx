@@ -39,21 +39,13 @@ const Education = () => {
   ];
 
   return (
-    <section id="education" className="py-24 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary-2 text-[10px] uppercase tracking-widest font-mono mb-6">
-            02 · Education
-          </div>
-          <h2 className="text-4xl md:text-6xl font-extrabold leading-tight mb-6 tracking-tighter">
-            Where it all<br />began.
-          </h2>
-          <p className="text-text-soft max-w-2xl mx-auto">
-            Academic foundation that sparked the curiosity to build real things.
-          </p>
+    <section id="education" className="section">
+      <div className="container">
+        <div className="section-heading">
+          <div><div className="eyebrow">03 · Education</div><h2>Where it all <em>began.</em></h2></div>
+          <p>An academic foundation in AI and data science that developed into a hands-on engineering practice.</p>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="education-grid">
           {edu.map((item, i) => (
             <motion.div
               key={i}
@@ -61,30 +53,14 @@ const Education = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className={`p-8 rounded-3xl border transition-all shadow-xl ${
-                item.main ? 'bg-primary/10 border-primary/30 scale-105 z-10' : 'bg-bg-2 border-white/10'
-              }`}
+              className={`education-card ${item.main ? 'primary' : ''}`}
             >
-              <span className={`px-3 py-1 rounded-full border text-[10px] font-bold mb-6 inline-block ${item.badgeColor}`}>
-                {item.badge}
-              </span>
-              <h3 className="text-xl font-bold mb-2 leading-tight">{item.name}</h3>
-              <p className="text-text-soft text-sm mb-4">{item.inst}</p>
-              <div className="flex flex-wrap gap-3 text-text-muted text-xs font-mono mb-6">
-                <span>{item.year}</span>
-                <span>•</span>
-                <span>{item.grade}</span>
-              </div>
-              <p className="text-text-soft text-sm leading-relaxed mb-6">
-                {item.desc}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {item.tags.map((tag, j) => (
-                  <span key={j} className="px-2 py-1 rounded-full bg-white/5 border border-white/10 text-text-soft text-[10px] font-mono">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              <span className="edu-type">{item.badge}</span>
+              <h3>{item.name}</h3>
+              <p>{item.inst}</p>
+              <p>{item.desc}</p>
+              <div className="edu-year"><span>{item.year}</span><strong>{item.grade}</strong></div>
+              <div className="tag-row">{item.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>
             </motion.div>
           ))}
         </div>

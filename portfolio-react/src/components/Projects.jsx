@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import ExternalLink from './ExternalLink';
+import { ArrowUpRight } from 'lucide-react';
 
 const Projects = () => {
   const projects = [
@@ -116,21 +116,14 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" className="py-24 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary-2 text-[10px] uppercase tracking-widest font-mono mb-6">
-            04 · Projects
-          </div>
-          <h2 className="text-4xl md:text-6xl font-extrabold leading-tight mb-6 tracking-tighter">
-            Real problems.<br />Real solutions.
-          </h2>
-          <p className="text-text-soft max-w-2xl mx-auto">
-            Every project started with a genuine problem — not a tutorial to follow.
-          </p>
+    <section id="projects" className="section">
+      <div className="container">
+        <div className="section-heading">
+          <div><div className="eyebrow">05 · Selected work</div><h2>Real problems. <em>Real solutions.</em></h2></div>
+          <p>Projects built around measurable outcomes — not tutorial replicas or disconnected experiments.</p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <div className="project-toolbar"><span className="project-count">CASE INDEX / {String(projects.length).padStart(2,'0')}</span></div>
+        <div className="project-grid">
           {projects.map((proj, i) => (
             <motion.div
               key={i}
@@ -138,45 +131,13 @@ const Projects = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="relative p-6 bg-bg-2 border border-white/10 rounded-3xl overflow-hidden group hover:border-primary/40 transition-all shadow-xl"
+              className="project-card"
             >
-              {/* Background Glow */}
-              <div className={`absolute -bottom-24 -left-24 w-64 h-64 ${proj.glow} opacity-10 blur-3xl group-hover:opacity-20 transition-opacity pointer-events-none`} />
-
-              <div className="relative z-10 flex flex-col h-full gap-6">
-                <div className="flex flex-wrap justify-between items-start gap-3">
-                  <span className="text-[10px] uppercase tracking-widest text-text-muted font-mono">{proj.tag}</span>
-                  <span className={`px-3 py-1 rounded-full border text-[10px] uppercase tracking-widest font-mono ${proj.impactColor}`}>
-                    {proj.impact}
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-bold tracking-tight">{proj.title}</h3>
-                <p className="text-text-soft text-sm leading-relaxed">
-                  {proj.prob}
-                </p>
-
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {proj.stack.map((s, i) => (
-                    <span key={i} className="px-2 py-1 rounded-full bg-white/5 border border-white/10 text-text-soft text-[10px] font-mono">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-auto flex flex-wrap gap-4">
-                  {proj.links.map((link, i) => (
-                    <ExternalLink
-                      key={i}
-                      href={link.href}
-                      className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-text-soft text-xs font-bold hover:bg-white/10 hover:text-text transition-all flex items-center gap-2"
-                    >
-                      {link.label}
-                      <span className="text-[10px]">↗</span>
-                    </ExternalLink>
-                  ))}
-                </div>
-              </div>
+              <div className="project-meta"><span>{proj.tag}</span><span className="project-status">{proj.impact}</span></div>
+              <h3>{proj.title}</h3>
+              <p>{proj.prob}</p>
+              <div className="tag-row">{proj.stack.map((s) => <span className="tag" key={s}>{s}</span>)}</div>
+              <div className="project-links">{proj.links.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label} <ArrowUpRight size={13}/></a>)}</div>
             </motion.div>
           ))}
         </div>

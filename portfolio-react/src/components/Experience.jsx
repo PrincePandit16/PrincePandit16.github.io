@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import ExternalLink from './ExternalLink';
 
 const Experience = () => {
   const experiences = [
@@ -46,22 +45,13 @@ const Experience = () => {
   ];
 
   return (
-    <section id="experience" className="py-24 px-6">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary-2 text-[10px] uppercase tracking-widest font-mono mb-6">
-            05 · Experience
-          </div>
-          <h2 className="text-4xl md:text-6xl font-extrabold leading-tight tracking-tighter">
-            Where I've<br />been building.
-          </h2>
-          <p className="text-text-soft mt-4">Real internships. Real teams. Real impact.</p>
+    <section id="experience" className="section section-alt">
+      <div className="container">
+        <div className="section-heading">
+          <div><div className="eyebrow">06 · Experience</div><h2>Where I've <em>been building.</em></h2></div>
+          <p>Enterprise environments and focused internships — applying AI engineering to real workflows and measurable outcomes.</p>
         </div>
-
-        <div className="space-y-12 relative">
-          {/* Timeline Line */}
-          <div className="absolute left-4 top-0 bottom-0 w-px bg-white/10 hidden md:block" />
-
+        <div className="experience-list">
           {experiences.map((exp, i) => (
             <motion.div
               key={i}
@@ -69,48 +59,13 @@ const Experience = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.2 }}
-              className="relative pl-12 md:pl-16"
+              className="experience-card"
             >
-              {/* Timeline Dot */}
-              <div className="absolute left-0 top-2 w-8 h-8 rounded-full bg-bg border-2 border-primary flex items-center justify-center z-10 hidden md:flex">
-                <div className="w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_#8b7cff]" />
-              </div>
-
-              <div className={`p-8 rounded-3xl border transition-all ${
-                exp.current ? 'bg-primary/5 border-primary/30 shadow-lg shadow-primary/5' : 'bg-bg-2 border-white/10'
-              }`}>
-                <div className="flex justify-between items-start flex-wrap gap-4 mb-6">
-                  <div>
-                    {exp.current && (
-                      <span className="px-3 py-1 rounded-full bg-mint/10 border border-mint/20 text-mint text-[10px] uppercase tracking-widest font-mono mb-3 inline-block">
-                        Current
-                      </span>
-                    )}
-                    <h3 className="text-2xl font-bold leading-tight">{exp.role}</h3>
-                    <p className="text-primary-2 font-semibold">{exp.company}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-xs text-text-muted font-mono">{exp.date}</p>
-                    <p className="text-xs text-text-soft">{exp.location}</p>
-                  </div>
-                </div>
-
-                <ul className="space-y-3 text-text-soft text-sm leading-relaxed mb-6">
-                  {exp.bullets.map((bullet, j) => (
-                    <li key={j} className="flex gap-3">
-                      <span className="text-primary mt-1.5">•</span>
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="flex flex-wrap gap-2">
-                  {exp.tags.map((tag, j) => (
-                    <span key={j} className="px-2 py-1 rounded-full bg-white/5 border border-white/10 text-text-soft text-[10px] font-mono">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+              <div className="experience-date">{exp.current && <span className="current">● CURRENT</span>}<br/>{exp.date}<br/>{exp.location}</div>
+              <div>
+                <h3>{exp.role}</h3><div className="experience-company">{exp.company}</div>
+                <ul>{exp.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+                <div className="tag-row">{exp.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>
               </div>
             </motion.div>
           ))}

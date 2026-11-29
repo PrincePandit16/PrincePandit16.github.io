@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Bot, BrainCircuit, Database } from 'lucide-react';
 
 const Skills = () => {
   const skillSets = [
@@ -42,18 +43,13 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="py-24 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary-2 text-[10px] uppercase tracking-widest font-mono mb-6">
-            03 · Technical Skills
-          </div>
-          <h2 className="text-4xl md:text-6xl font-extrabold leading-tight mb-6 tracking-tighter">
-            Tools I actually use<br />to build things
-          </h2>
+    <section id="skills" className="section section-alt">
+      <div className="container">
+        <div className="section-heading">
+          <div><div className="eyebrow">04 · Technical skills</div><h2>Tools I use to <em>ship.</em></h2></div>
+          <p>A practical toolkit spanning machine learning, generative AI, data engineering, APIs, and deployment.</p>
         </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="skills-grid">
           {skillSets.map((set, i) => (
             <motion.div
               key={i}
@@ -61,21 +57,10 @@ const Skills = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="p-8 bg-bg-2 border border-white/10 rounded-3xl shadow-xl group hover:border-primary/40 transition-all"
+              className="skill-card"
             >
-              <div className="flex items-center gap-4 mb-6">
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl ${set.color} border`}>
-                  {set.icon}
-                </div>
-                <h3 className="font-bold text-xl">{set.title}</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {set.skills.map((skill, j) => (
-                  <span key={j} className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-text-soft text-[10px] font-mono group-hover:text-text transition-colors">
-                    {skill}
-                  </span>
-                ))}
-              </div>
+              <div className="skill-card-head"><div className="skill-icon">{i % 3 === 0 ? <Bot size={18}/> : i % 3 === 1 ? <BrainCircuit size={18}/> : <Database size={18}/>}</div><h3>{set.title}</h3></div>
+              <div className="tag-row">{set.skills.map((skill) => <span className="tag" key={skill}>{skill}</span>)}</div>
             </motion.div>
           ))}
         </div>
